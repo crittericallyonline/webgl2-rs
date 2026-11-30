@@ -67,6 +67,17 @@ globalThis.webgl2 = {
     uniform3f: (loc = -1, x = 0, y = 0, z = 0) => gl.uniform3f(uniform_locations[loc], x, y, z),
     uniform4f: (loc = -1, x = 0, y = 0, z = 0, w = 0) => gl.uniform4f(uniform_locations[loc], x, y, z, w),
 
+    fetch: (path = "/res/frag.fs") => {
+        const xhr = new XMLHttpRequest();
+        xhr.open("GET", path, false); // Third parameter: `false` = synchronous
+        xhr.send(); // Blocks main thread until request completes
+        
+        if (xhr.status >= 200 && xhr.status < 300) {
+            return xhr.responseText; // Return parsed config
+        } else {
+            throw new Error(`HTTP error: ${xhr.status}`);
+        }
+    }
 
     // mat4: () => gl.uniformMatrix4fv()
 }

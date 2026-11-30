@@ -3,33 +3,9 @@ mod webgl2;
 use wasm_bindgen::prelude::wasm_bindgen;
 use webgl2::GLEnum;
 
-const VERTEX_SHADER_SOURCE: &str =
-"#version 300 es
-in vec2 a_position;
-in vec3 a_color;
-uniform vec2 u_resolution;
-out vec4 color;
-
-void main() {
-    vec2 clipSpace = (a_position / u_resolution) * 2.0 - 1.0;
-    gl_Position = vec4(clipSpace, 0, 1);
-    color = vec4(a_color, 1.0);
+pub fn fetch(url: &str) -> String {
+    webgl2::fetch(url.to_string())
 }
-";
- 
-const FRAGMENT_SHADER_SOURCE: &str =
-"#version 300 es
-precision highp float;
-
-in vec4 color;
-
-out vec4 outColor;
-
-void main() {
-    outColor = color;
-}
-";
-
 
 #[wasm_bindgen]
 pub fn main() {
@@ -40,7 +16,7 @@ pub fn main() {
         400.0, 400.0, 0.0, 0.0, 1.0,
     ];
 
-    let program = webgl2::quick_program(VERTEX_SHADER_SOURCE, FRAGMENT_SHADER_SOURCE);
+    let program = webgl2::quick_program(&fetch("/res/basic.vs"), &fetch("/res/basic.fs"));
     let position_attribute_location = webgl2::get_attribute_location(program, String::from("a_position"));
     let color_attribute_location = webgl2::get_attribute_location(program, String::from("a_color"));
     let resolution_uniform_location = webgl2::get_uniform_location(program, String::from("u_resolution"));

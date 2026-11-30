@@ -71,6 +71,8 @@ webgpu_bindings! {
     pub fn uniform2i(uniform: WebGL2UniformLocation, x: i32, y: i32);
     pub fn uniform3i(uniform: WebGL2UniformLocation, x: i32, y: i32, z: i32);
     pub fn uniform4i(uniform: WebGL2UniformLocation, x: i32, y: i32, z: i32, w: i32);
+
+    pub fn fetch(url: String) -> String;
 }
 
 
