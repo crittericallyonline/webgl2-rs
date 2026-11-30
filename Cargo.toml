@@ -1,5 +1,5 @@
 [package]
-name = "webgl2-rs"
+name = "webgl2"
 version = "0.1.0"
 edition = "2024"
 
