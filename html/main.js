@@ -6,11 +6,17 @@ import init, {main} from "../pkg/webgpu_test.js"
 const canvas = document.getElementById("canvas");
 const gl = canvas.getContext("webgl2");
 
+canvas.width = 800;
+canvas.height = 600;
+
 let shaders = [];
 let programs = [];
+let uniform_locations = [];
 let attribute_locations = [];
 let buffers = [];
 let vertex_arrays = [];
+
+globalThis.shaders = shaders;
 
 const buffer_data = (a, b, c) => gl.bufferData(a, b, c)
 
@@ -34,7 +40,10 @@ globalThis.webgl2 = {
         console.log(gl.getProgramInfoLog(program));
         gl.deleteProgram(program);
     },
-    get_attribute_location: (program = -1, attr = "") => attribute_locations.push(gl.getAttribLocation(programs[program], attr)) - 1,
+
+    get_attribute_location: (program = -1, attribute = "") => attribute_locations.push(gl.getAttribLocation(programs[program], attribute)) - 1,
+    get_uniform_location: (program = -1, uniform = "") => uniform_locations.push(gl.getUniformLocation(programs[program], uniform)) - 1,
+    
     create_buffer: () => buffers.push(gl.createBuffer()) - 1,
     bind_buffer: (target = -1, buffer = -1) => gl.bindBuffer(target, buffers[buffer]),
     buffer_data_f32: buffer_data,
@@ -47,15 +56,20 @@ globalThis.webgl2 = {
     get_canvas_height: () => gl.canvas.height,
 
     clear_color: (r, g, b, a) => {gl.clearColor(r, g, b, a)},
-    clear: (flags) => {gl.clear(flags)},
+    clear: (flags) => gl.clear(flags),
     use_program: (program = -1) => gl.useProgram(programs[program]),
     draw_arrays: (primitive = gl.TRIANGLES, offset = 0, count = 0) => gl.drawArrays(primitive, offset, count),
+    delete_shader: (shader) => {gl.deleteShader(shaders[shader]);shaders[shader] = null},
+    enable_vertex_attrib_array: (attr) => gl.enableVertexAttribArray(attribute_locations[attr]),
 
-    enable_vertex_attrib_array: (attr) => gl.enableVertexAttribArray(attribute_locations[attr])
+    uniform1f: (loc = 0, x = 0) => gl.uniform1f(uniform_locations[loc], x),
+    uniform2f: (loc = 0, x = 0, y = 0) => gl.uniform2f(uniform_locations[loc], x, y),
+    uniform3f: (loc = 0, x = 0, y = 0, z = 0) => gl.uniform3f(uniform_locations[loc], x, y, z),
+    uniform4f: (loc = 0, x = 0, y = 0, z = 0, w = 0) => gl.uniform4f(uniform_locations[loc], x, y, z, w),
+
+
+    // mat4: () => gl.uniformMatrix4fv()
 }
-
-
-
 init().then(() => {
     main();
 })
