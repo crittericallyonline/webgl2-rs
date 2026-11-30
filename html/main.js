@@ -16,8 +16,6 @@ let attribute_locations = [];
 let buffers = [];
 let vertex_arrays = [];
 
-globalThis.shaders = shaders;
-
 const buffer_data = (a, b, c) => gl.bufferData(a, b, c)
 
 globalThis.webgl2 = {

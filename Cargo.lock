@@ -157,7 +157,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "webgpu-test"
+name = "webgl2-rs"
 version = "0.1.0"
 dependencies = [
  "wasm-bindgen",
