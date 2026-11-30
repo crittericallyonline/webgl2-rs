@@ -1,4 +1,4 @@
-import init, {main} from "../pkg/webgpu_test.js"
+import init, {main} from "./webgl2.js"
 
 /**
  * @type {HTMLCanvasElement}
@@ -15,6 +15,8 @@ let uniform_locations = [];
 let attribute_locations = [];
 let buffers = [];
 let vertex_arrays = [];
+
+globalThis.shaders = shaders;
 
 const buffer_data = (a, b, c) => gl.bufferData(a, b, c)
 
@@ -60,10 +62,10 @@ globalThis.webgl2 = {
     delete_shader: (shader) => {gl.deleteShader(shaders[shader]);shaders[shader] = null},
     enable_vertex_attrib_array: (attr) => gl.enableVertexAttribArray(attribute_locations[attr]),
 
-    uniform1f: (loc = 0, x = 0) => gl.uniform1f(uniform_locations[loc], x),
-    uniform2f: (loc = 0, x = 0, y = 0) => gl.uniform2f(uniform_locations[loc], x, y),
-    uniform3f: (loc = 0, x = 0, y = 0, z = 0) => gl.uniform3f(uniform_locations[loc], x, y, z),
-    uniform4f: (loc = 0, x = 0, y = 0, z = 0, w = 0) => gl.uniform4f(uniform_locations[loc], x, y, z, w),
+    uniform1f: (loc = -1, x = 0) => gl.uniform1f(uniform_locations[loc], x),
+    uniform2f: (loc = -1, x = 0, y = 0) => gl.uniform2f(uniform_locations[loc], x, y),
+    uniform3f: (loc = -1, x = 0, y = 0, z = 0) => gl.uniform3f(uniform_locations[loc], x, y, z),
+    uniform4f: (loc = -1, x = 0, y = 0, z = 0, w = 0) => gl.uniform4f(uniform_locations[loc], x, y, z, w),
 
 
     // mat4: () => gl.uniformMatrix4fv()
